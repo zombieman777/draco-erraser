@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draco Borrador</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="dragon.png" alt="Draco Mascot"
+                style="max-height: 120px; border-radius: 8px; margin-bottom: 1rem; width: 100%; object-fit: cover;">
+            <h1>Draco <span>Borrador</span></h1>
+            <p>Elimina marcas de agua y objetos</p>
+        </div>
+
+        <div class="upload-section">
+            <label for="imageUpload" class="btn primary-btn btn-upload">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Upload Image
+            </label>
+            <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp" hidden>
+        </div>
+
+        <div class="tools-section disabled" id="toolsSection">
+            <div class="control-group">
+                <div class="control-header">
+                    <label for="brushSize">Brush Size</label>
+                    <span id="brushSizeVal">50px</span>
+                </div>
+                <input type="range" id="brushSize" min="5" max="200" value="50">
+            </div>
+
+            <div class="control-group">
+                <div class="control-header">
+                    <label for="brushOpacity">Opacity</label>
+                    <span id="brushOpacityVal">100%</span>
+                </div>
+                <input type="range" id="brushOpacity" min="1" max="100" value="100">
+            </div>
+
+            <div class="control-group">
+                <div class="control-header">
+                    <label for="brushHardness">Hardness</label>
+                    <span id="brushHardnessVal">50%</span>
+                </div>
+                <input type="range" id="brushHardness" min="0" max="100" value="50">
+            </div>
+
+            <div class="action-buttons">
+                <button id="btnUndo" class="btn secondary-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7v6h6"></path>
+                        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+                    </svg>
+                    Undo
+                </button>
+                <button id="btnDownload" class="btn primary-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download
+                </button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>How to use:</h3>
+            <ul>
+                <li><kbd>Alt</kbd> + <strong>Click</strong> to set the source point.</li>
+                <li><strong>Click & Drag</strong> to paint over the watermark.</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="editor-area" id="editorArea">
+        <div class="drop-zone" id="dropZone">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <p>Drag an image here or use the upload button</p>
+        </div>
+
+        <div class="canvas-wrapper" id="canvasWrapper" style="display: none;">
+            <canvas id="imageCanvas"></canvas>
+            <div id="brushCursor" class="brush-cursor"></div>
+            <div id="sourceCursor" class="source-cursor" style="display: none;"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
